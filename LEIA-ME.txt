@@ -1,0 +1,30 @@
+RELATÓRIO — PLANOS DE GOVERNO 2027-2030
+Versão 1.1
+
+IMPORTANTE: mantenha todos os arquivos JUNTOS, nesta mesma estrutura.
+Se você mover só o index.html para outra pasta, a página abre sem
+formatação nenhuma — o estilo.css precisa estar ao lado dele.
+
+COMO ABRIR AGORA
+  Duplo clique em index.html. Funciona direto do disco, sem servidor.
+
+COMO PUBLICAR
+  Leia COMO-PUBLICAR.md. Já está com o seu repositório do GitHub e o
+  caminho dos seus PDFs.
+
+ESTRUTURA
+  index.html       Capa
+  relatorio.html   Os 25 macrotemas
+  macrotema.html   Página de macrotema (use ?mt=M09 para abrir direto)
+  documentos.html  Os cinco documentos, matriz comparativa e panorama
+  metodo.html      Metodologia, controle de viés e limites da versão
+  estilo.css       Necessário para todas as páginas
+  macrotema.js     Filtros e download
+  gloss.js         Dicionário de critérios
+  dados/           Índice e fichas, um arquivo por macrotema
+  originais/       Coloque aqui os cinco PDFs (veja o passo 3 do guia)
+
+O QUE ESTE ESTUDO NÃO FAZ
+  Não produz ranking, não soma notas em índice único e não recomenda voto.
+  Contar fichas mede como o documento foi escrito, não a qualidade nem a
+  quantidade de propostas de uma candidatura.

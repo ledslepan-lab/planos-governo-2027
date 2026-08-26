@@ -1,0 +1,277 @@
+/* Planos de Governo 2027-2030 — sistema visual
+   Princípio: cor saturada SEMPRE significa candidatura. O restante da interface
+   é neutro, para que a cor nunca vire decoração. */
+
+:root{
+  --paper:#F5F7FA; --surface:#FFFFFF; --ink:#0F1724; --nav:#111C2E;
+  --muted:#5B6675; --faint:#8A94A3; --line:#DEE3EA; --line-soft:#EDF0F4;
+  --focus:#00A9C4;
+  --bol:#1B4D8F; --bol-l:#E7EEF7;
+  --cai:#00875A; --cai-l:#E3F3EC;
+  --lul:#D62828; --lul-l:#FBE9E9;
+  --san:#C99000; --san-l:#FBF2DC;
+  --zem:#F26522; --zem-l:#FEEDE3;
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Inter Tight',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:10px; --shadow:0 1px 2px rgba(15,23,36,.06),0 4px 16px rgba(15,23,36,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:var(--nav);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.narrow{max-width:78ch}
+
+/* ---------------------------------------------------------------- nav --- */
+.topo{position:sticky;top:0;z-index:60;background:var(--nav);color:#fff}
+.topo a{color:#fff;text-decoration:none}
+.topo-in{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.marca{font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:-.02em;
+  display:flex;align-items:center;gap:9px;padding:6px 0}
+.marca .pip{display:flex;gap:2px}
+.marca .pip i{width:5px;height:16px;border-radius:1px;display:block}
+.menu{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.menu a{font-size:14px;font-weight:500;padding:7px 12px;border-radius:6px;opacity:.82}
+.menu a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.menu a[aria-current]{opacity:1;background:rgba(255,255,255,.16);font-weight:600}
+.burger{display:none;margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;
+  font:inherit;font-size:14px;padding:7px 12px;border-radius:6px;cursor:pointer}
+
+/* -------------------------------------------------------------- tipos --- */
+h1,h2,h3,h4{font-family:var(--disp);letter-spacing:-.025em;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,52px);font-weight:800}
+h2{font-size:clamp(22px,3vw,31px);font-weight:700;margin:0 0 10px}
+h3{font-size:19px;font-weight:700;margin:0 0 8px}
+h4{font-size:15px;font-weight:700;margin:18px 0 7px}
+p{margin:0 0 12px}
+.olho{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.lede{font-size:18px;color:var(--muted);max-width:70ch}
+small,.mini{font-size:13px}
+
+/* ------------------------------------------------------------- blocos --- */
+.sec{padding:44px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px;box-shadow:var(--shadow)}
+.card+.card{margin-top:16px}
+.nota{border-left:4px solid var(--nav);background:var(--surface);padding:14px 16px;
+  border-radius:0 var(--r) var(--r) 0;margin:0 0 14px}
+.nota.alerta{border-left-color:#B8860B;background:#FFFBEF}
+.nota.forte{border-left-color:var(--lul);background:#FEF4F4}
+
+.btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;
+  font-weight:600;padding:9px 16px;border-radius:7px;border:1px solid var(--nav);
+  background:var(--nav);color:#fff;cursor:pointer;text-decoration:none;transition:.14s}
+.btn:hover{background:#1D2E48}
+.btn.ghost{background:transparent;color:var(--nav)}
+.btn.ghost:hover{background:var(--line-soft)}
+.btn.sm{font-size:13px;padding:7px 12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------------------------------------------------- barra cobertura --- */
+.cob{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--line-soft)}
+.cob i{display:block;transition:flex-grow .3s}
+.cob-leg{display:flex;flex-wrap:wrap;gap:9px;margin-top:7px;font-family:var(--mono);
+  font-size:11px;color:var(--muted)}
+.cob-leg span{display:inline-flex;align-items:center;gap:4px}
+.cob-leg b{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+/* -------------------------------------------------------- grade temas --- */
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.tema{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow);
+  transition:.16s}
+.tema:hover{border-color:#B9C2CE;box-shadow:0 2px 4px rgba(15,23,36,.07),0 10px 26px rgba(15,23,36,.08)}
+.tema .cod{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--faint);
+  letter-spacing:.08em}
+.tema h3{font-size:18px;margin:0}
+.tema .d{font-size:14px;color:var(--muted);margin:0;flex:1}
+.tema .acoes{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ------------------------------------------------------------ filtros --- */
+.filtros{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin:0 0 18px;box-shadow:var(--shadow)}
+.fgrupo{margin:0 0 13px}
+.fgrupo:last-child{margin:0}
+.flab{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);display:block;margin:0 0 7px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:20px;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:.14s}
+.chip:hover{border-color:var(--faint)}
+.chip .n{font-family:var(--mono);font-size:11px;opacity:.75}
+.chip[aria-pressed=true]{color:#fff}
+.chip.c-bolsonaro[aria-pressed=true]{background:var(--bol);border-color:var(--bol)}
+.chip.c-caiado[aria-pressed=true]{background:var(--cai);border-color:var(--cai)}
+.chip.c-lula[aria-pressed=true]{background:var(--lul);border-color:var(--lul)}
+.chip.c-santos[aria-pressed=true]{background:var(--san);border-color:var(--san)}
+.chip.c-zema[aria-pressed=true]{background:var(--zem);border-color:var(--zem)}
+.chip.neutro[aria-pressed=true]{background:var(--nav);border-color:var(--nav)}
+input[type=search],select{font:inherit;font-size:14px;padding:9px 12px;border:1.5px solid var(--line);
+  border-radius:7px;background:var(--surface);color:var(--ink);width:100%;max-width:420px}
+
+/* ------------------------------------------------------------ fichas ---- */
+.subgrupo{margin:26px 0 0}
+.subhead{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;padding:0 0 9px;
+  border-bottom:2px solid var(--line);margin:0 0 14px}
+.subhead h3{font-size:17px;margin:0}
+.subhead .q{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.subhead label{margin-left:auto;font-size:13px;color:var(--muted);display:inline-flex;
+  align-items:center;gap:6px;cursor:pointer;user-select:none}
+
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.f{border:1px solid var(--line);border-left:5px solid var(--nav);border-radius:var(--r);
+  padding:15px 16px;background:var(--surface);box-shadow:var(--shadow)}
+.f.bolsonaro{border-left-color:var(--bol);background:linear-gradient(180deg,var(--bol-l) 0,var(--surface) 78px)}
+.f.caiado{border-left-color:var(--cai);background:linear-gradient(180deg,var(--cai-l) 0,var(--surface) 78px)}
+.f.lula{border-left-color:var(--lul);background:linear-gradient(180deg,var(--lul-l) 0,var(--surface) 78px)}
+.f.santos{border-left-color:var(--san);background:linear-gradient(180deg,var(--san-l) 0,var(--surface) 78px)}
+.f.zema{border-left-color:var(--zem);background:linear-gradient(180deg,var(--zem-l) 0,var(--surface) 78px)}
+.f .topo-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 9px}
+.f .cand{font-weight:700;font-size:13.5px}
+.f .tag{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:2px 7px;
+  border-radius:4px;background:rgba(15,23,36,.08);color:var(--ink);letter-spacing:.04em}
+.f .tag.P{background:var(--nav);color:#fff}
+.f h4{font-family:var(--body);font-size:15.5px;font-weight:650;margin:0 0 8px;line-height:1.4}
+.f .cit{font-size:13.5px;line-height:1.55;border-left:2px solid var(--line);padding:0 0 0 11px;
+  margin:0 0 9px;color:var(--ink)}
+.f .pag{font-family:var(--mono);font-size:11px;color:var(--muted);margin:0 0 9px}
+.f .aviso{font-size:12.5px;background:#FFFBEF;border:1px solid #E8D9A8;border-radius:6px;
+  padding:8px 10px;margin:0 0 9px}
+.f details{border-top:1px solid var(--line-soft);padding-top:9px;margin-top:2px}
+.f summary{font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.f dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px;margin:10px 0 0}
+.f dt{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--faint);padding-top:3px}
+.f dd{margin:0}
+.f .sel{margin-left:auto}
+
+/* ------------------------------------------------------------ tabelas --- */
+.tab-rol{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.dados{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface)}
+table.dados th,table.dados td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line-soft)}
+table.dados thead th{background:var(--nav);color:#fff;font-family:var(--mono);font-size:11px;
+  text-transform:uppercase;letter-spacing:.06em;font-weight:600;position:sticky;top:0}
+table.dados tbody tr:hover{background:var(--line-soft)}
+table.dados td.num{font-family:var(--mono);text-align:right}
+.pin{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+
+/* -------------------------------------------------------------- modal --- */
+.mask{position:fixed;inset:0;background:rgba(15,23,36,.55);z-index:100;display:none;
+  align-items:center;justify-content:center;padding:18px}
+.mask[open]{display:flex}
+.modal{background:var(--surface);border-radius:14px;max-width:760px;width:100%;
+  max-height:86vh;overflow:auto;padding:26px}
+.modal .x{float:right;border:0;background:var(--line-soft);width:32px;height:32px;
+  border-radius:8px;cursor:pointer;font-size:17px;line-height:1;color:var(--muted)}
+
+/* --------------------------------------------------------------- capa --- */
+.hero{background:var(--nav);color:#fff;padding:60px 0 52px}
+.hero h1{color:#fff;max-width:20ch}
+.hero .lede{color:rgba(255,255,255,.8);margin:16px 0 26px;font-size:19px}
+.faixa{display:flex;gap:3px;margin:0 0 30px;border-radius:5px;overflow:hidden}
+.faixa i{flex:1;height:7px;display:block}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:22px;
+  margin:34px 0 0;padding:26px 0 0;border-top:1px solid rgba(255,255,255,.18)}
+.nums b{display:block;font-family:var(--disp);font-size:36px;font-weight:800;letter-spacing:-.03em}
+.nums span{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;
+  color:rgba(255,255,255,.65)}
+
+footer.pe{background:var(--nav);color:rgba(255,255,255,.72);padding:34px 0;margin-top:52px;font-size:13.5px}
+footer.pe a{color:#fff}
+footer.pe h4{color:#fff;margin-top:0}
+
+.aviso-topo{background:#FFFBEF;border-bottom:1px solid #E8D9A8;padding:10px 0;font-size:13.5px}
+
+/* --------------------------------------------------------------- resp --- */
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .menu{display:none;width:100%;flex-direction:column;gap:0;margin:0 0 8px}
+  .menu.aberto{display:flex}
+  .menu a{padding:11px 12px;border-radius:0;border-top:1px solid rgba(255,255,255,.1)}
+  .burger{display:block}
+  .temas,.fichas{grid-template-columns:1fr}
+  .sec{padding:30px 0}
+  .card,.filtros{padding:16px}
+  .f dl{grid-template-columns:1fr;gap:2px 0}
+  .f dt{margin-top:7px}
+  .subhead label{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  .topo,.filtros,.btn,.burger{display:none}
+  body{background:#fff}
+  .f{break-inside:avoid}
+}
+
+/* registros de ausência e recorte declarados */
+.f.especial{border-left-style:dashed;background:var(--surface)}
+.f .tag.decl{background:#B8860B;color:#fff;letter-spacing:.03em}
+
+/* dicionário de critérios */
+button.i{border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  width:17px;height:17px;border-radius:50%;font-size:10.5px;line-height:1;cursor:pointer;
+  padding:0;font-family:var(--mono);vertical-align:middle;margin-left:3px}
+button.i:hover{border-color:var(--nav);color:var(--nav)}
+.gl-item{border-bottom:1px solid var(--line-soft);padding:12px 0}
+.gl-item:last-child{border:0}
+.gl-item h4{margin:0 0 5px}
+.gl-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.gl-item ol{margin:7px 0 0;padding-left:20px;font-size:13.5px}
+
+/* ============================================================================
+   Estilos de base para o conteúdo editorial herdado do relatório v1.0.
+   Esses blocos trazem <table>, <ul>, <details> e <blockquote> sem classe.
+   ========================================================================== */
+.card table:not(.dados){width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 14px}
+.card table:not(.dados) th{text-align:left;padding:9px 10px 9px 0;border-bottom:2px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);font-weight:600;vertical-align:bottom}
+.card table:not(.dados) td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line-soft);
+  vertical-align:top}
+.card table:not(.dados) tbody tr:last-child td{border-bottom:0}
+.card table:not(.dados) tbody tr:hover{background:var(--line-soft)}
+
+.card ul,.card ol{margin:0 0 13px;padding-left:22px}
+.card li{margin:0 0 7px}
+.card li::marker{color:var(--faint)}
+.card > h2:first-child{margin-bottom:14px}
+.card h4{font-family:var(--body);font-size:14.5px;font-weight:700;letter-spacing:0}
+.card p{max-width:80ch}
+.card blockquote{margin:0 0 13px;padding:0 0 0 14px;border-left:3px solid var(--line);
+  color:var(--muted)}
+
+.card details{border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:0 0 9px;
+  background:var(--surface)}
+.card details[open]{background:var(--line-soft)}
+.card summary{cursor:pointer;font-weight:600;font-size:14.5px}
+.card summary::marker{color:var(--faint)}
+.card details > div{margin-top:10px;font-size:14px}
+
+/* legado: botão do dicionário no bloco "Como ler" */
+.btn-gloss{display:inline-flex;align-items:center;font:inherit;font-size:14px;font-weight:600;
+  padding:9px 16px;border-radius:7px;border:1px solid var(--nav);background:transparent;
+  color:var(--nav);cursor:pointer;margin-top:6px}
+.btn-gloss:hover{background:var(--line-soft)}
+
+/* faixas coloridas usadas dentro dos blocos herdados */
+.card i.st{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+  border-radius:4px;font-style:normal;font-family:var(--mono);font-size:10px;font-weight:600}
+.card i.st.D{background:var(--nav);color:#fff}
+.card i.st.I{background:var(--faint);color:#fff}
+.card i.st.X{background:var(--line);color:var(--muted)}
+
+/* tabelas largas em telas pequenas */
+@media (max-width:720px){
+  .card table:not(.dados){display:block;overflow-x:auto;white-space:nowrap}
+  .card table:not(.dados) td,.card table:not(.dados) th{white-space:normal;min-width:110px}
+}
